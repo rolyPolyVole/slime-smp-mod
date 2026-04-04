@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class AbstractBoatMixin {
 
     @Unique
-    private boolean isBoatLeashedToGhast() {
+    private boolean isSelfBoatLeashedToGhast() {
         Entity self = (Entity) ((Object) this);
 
         return self instanceof AbstractBoat &&
@@ -26,7 +26,7 @@ public abstract class AbstractBoatMixin {
 
     @Inject(method = "isClientAuthoritative", at = @At("HEAD"), cancellable = true)
     private void setServerControlled(CallbackInfoReturnable<Boolean> info) {
-        if (isBoatLeashedToGhast()) {
+        if (isSelfBoatLeashedToGhast()) {
             info.setReturnValue(false);
         }
     }
@@ -35,7 +35,7 @@ public abstract class AbstractBoatMixin {
     private void alwaysUseBoatMovement(CallbackInfoReturnable<Vec3> info) {
         Entity self = (Entity) ((Object) this);
 
-        if (isBoatLeashedToGhast()) {
+        if (isSelfBoatLeashedToGhast()) {
             info.setReturnValue(self.getDeltaMovement());
         }
     }
