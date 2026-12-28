@@ -77,9 +77,7 @@ class FlexCommand {
             .append(playerName)
             .append(mm("<gold> is flexing their </gold>"))
             .append(count)
-            .append(mm("<dark_gray><b>[</b></dark_gray>"))
             .append(itemName)
-            .append(mm("<dark_gray><b>]</b></dark_gray>"))
 
         source.server.playerList.broadcastSystemMessage(message, false)
 
