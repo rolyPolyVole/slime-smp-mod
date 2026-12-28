@@ -11,6 +11,7 @@
         "LeashableMixin",
         "LivingEntityMixin",
         "MobMixin",
+        "NetherrackBlockMixin",
         "RabbitMixin",
         "SnowGolemMixin",
         "ThrowableBallProjectileMixin",
