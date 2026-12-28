@@ -1,21 +1,34 @@
 package dev.rolypolyvole.slimesmp.mixin;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
 import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.IceBall;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SnowGolem.class)
 public abstract class SnowGolemMixin extends AbstractGolem {
+
+    @Shadow
+    public abstract float rangedAttackUncertainty(Level level);
 
     protected SnowGolemMixin(EntityType<? extends AbstractGolem> entityType, Level level) {
         super(entityType, level);
@@ -32,6 +45,30 @@ public abstract class SnowGolemMixin extends AbstractGolem {
     @Inject(method = "rangedAttackUncertainty", at = @At("RETURN"), cancellable = true)
     private void improveAccuracy(Level level, CallbackInfoReturnable<Float> info) {
         info.setReturnValue(6.0F);
+    }
+
+    @Inject(method = "performRangedAttack", at = @At("HEAD"), cancellable = true)
+    private void throwIceBall(LivingEntity target, float power, CallbackInfo info) {
+        if (!(level() instanceof ServerLevel level) || getRandom().nextFloat() >= iceBallChance()) return;
+
+        ItemStack stack = new ItemStack(Items.ICE_BALL);
+        IceBall iceBall = new IceBall(level, this, stack);
+
+        double x = target.getX() - getX();
+        double z = target.getZ() - getZ();
+        double y = target.getEyeY() - 1.1 - iceBall.getY() + Math.sqrt(x * x + z * z) * 0.2;
+
+        Projectile.spawnProjectileUsingShoot(iceBall, level, stack, x, y, z, 1.6F, rangedAttackUncertainty(level));
+        playSound(SoundEvents.ICE_BALL_THROW, 1.0F, 0.4F / (getRandom().nextFloat() * 0.4F + 0.8F));
+
+        info.cancel();
+    }
+
+    @Unique
+    private float iceBallChance() {
+        float temperature = level().getBiome(blockPosition()).value().getBaseTemperature();
+
+        return Math.max(0.0F, (1.0F - temperature) * 0.2F);
     }
 
     @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
