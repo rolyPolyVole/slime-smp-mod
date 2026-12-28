@@ -32,6 +32,12 @@ loom {
             sourceSet("client")
         }
     }
+
+    runs {
+        named("client") {
+            programArgs(listOf("--username", "rolyPolyVole"))
+        }
+    }
 }
 
 fabricApi {
