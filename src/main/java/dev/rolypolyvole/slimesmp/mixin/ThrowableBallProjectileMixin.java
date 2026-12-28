@@ -25,13 +25,15 @@ public abstract class ThrowableBallProjectileMixin extends ThrowableItemProjecti
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z")
     )
     private boolean damageOnHit(Entity entity, ServerLevel level, DamageSource source, float amount) {
-        if (getType() != EntityTypes.SNOWBALL) return entity.hurtServer(level, source, amount);
+        boolean isSnowball = getType() == EntityTypes.SNOWBALL;
 
         if (entity instanceof SnowGolem golem) {
-            golem.setHealth(golem.getHealth() + 1.0F);
+            if (isSnowball) golem.setHealth(golem.getHealth() + 1.0F);
 
             return false;
         }
+
+        if (!isSnowball) return entity.hurtServer(level, source, amount);
 
         float damage = getOwner() instanceof SnowGolem ? amount + 1.5F : amount;
         boolean isHurt = entity.hurtServer(level, source, damage);
