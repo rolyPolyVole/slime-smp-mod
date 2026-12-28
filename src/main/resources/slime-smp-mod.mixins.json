@@ -6,7 +6,9 @@
     "mixins": [
         "AbstractCubeMobMixin",
         "EnchantmentHelperMixin",
+        "GhastLeashMixin",
         "HappyGhastMixin",
+        "LeashableMixin",
         "LivingEntityMixin",
         "MobMixin",
         "RabbitMixin",
