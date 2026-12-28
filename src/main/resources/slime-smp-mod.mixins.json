@@ -12,7 +12,9 @@
         "LivingEntityMixin",
         "MobMixin",
         "NetherrackBlockMixin",
+        "PlayerListMixin",
         "RabbitMixin",
+        "ServerPlayerMixin",
         "SnowGolemMixin",
         "ThrowableBallProjectileMixin",
         "ZombieVillagerMixin"
