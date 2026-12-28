@@ -7,7 +7,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
-import net.minecraft.world.entity.monster.cubemob.MagmaCube;
 import net.minecraft.world.entity.monster.cubemob.Slime;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -34,7 +33,7 @@ public abstract class AbstractCubeMobMixin {
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
     private void massiveSlimes(CallbackInfoReturnable<?> info) {
         AbstractCubeMob self = self();
-        if (!(self instanceof Slime) && !(self instanceof MagmaCube)) return;
+        if (!(self instanceof Slime)) return;
 
         if (self.getSize() == 4 && self.getRandom().nextFloat() < 0.05F) {
             attribute(Attributes.ATTACK_KNOCKBACK).setBaseValue(8.0);
