@@ -4,7 +4,6 @@
     "package": "dev.rolypolyvole.slimesmp.mixin",
     "compatibilityLevel": "JAVA_25",
     "mixins": [
-        "AbstractBoatMixin",
         "AbstractCubeMobMixin",
         "HappyGhastMixin",
         "LivingEntityMixin",
