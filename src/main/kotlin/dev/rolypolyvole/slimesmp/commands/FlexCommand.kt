@@ -11,7 +11,8 @@ import net.minecraft.commands.Commands
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.HoverEvent
 import net.minecraft.network.chat.Style
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
+import net.minecraft.world.item.ItemStackTemplate
 import java.util.*
 
 class FlexCommand {
@@ -55,13 +56,13 @@ class FlexCommand {
         val playerName = Component.literal(player.gameProfile.name)
             .withStyle(Style.EMPTY.withColor(0x55FF55).withHoverEvent(
                 HoverEvent.ShowEntity(
-                    HoverEvent.EntityTooltipInfo(EntityType.PLAYER, player.uuid, player.displayName)
+                    HoverEvent.EntityTooltipInfo(EntityTypes.PLAYER, player.uuid, player.displayName)
                 )
             )
         )
 
         val itemName = item.styledHoverName.copy().withStyle(
-            Style.EMPTY.withHoverEvent(HoverEvent.ShowItem(item))
+            Style.EMPTY.withHoverEvent(HoverEvent.ShowItem(ItemStackTemplate.fromNonEmptyStack(item)))
         )
 
         val count = if (item.count > 1) {

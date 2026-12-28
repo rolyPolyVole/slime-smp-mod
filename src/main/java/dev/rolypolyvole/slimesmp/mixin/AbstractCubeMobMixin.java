@@ -1,11 +1,14 @@
 package dev.rolypolyvole.slimesmp.mixin;
 
 import net.minecraft.core.Holder;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
+import net.minecraft.world.entity.monster.cubemob.MagmaCube;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,12 +18,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Objects;
 
-@Mixin(Slime.class)
-public abstract class SlimeMixin {
+@Mixin(AbstractCubeMob.class)
+public abstract class AbstractCubeMobMixin {
 
     @Unique
-    private Slime self() {
-        return (Slime) ((Object) this);
+    private AbstractCubeMob self() {
+        return (AbstractCubeMob) ((Object) this);
     }
 
     @Unique
@@ -30,7 +33,8 @@ public abstract class SlimeMixin {
 
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
     private void massiveSlimes(CallbackInfoReturnable<?> info) {
-        Slime self = self();
+        AbstractCubeMob self = self();
+        if (!(self instanceof Slime) && !(self instanceof MagmaCube)) return;
 
         if (self.getSize() == 4 && self.getRandom().nextFloat() < 0.05F) {
             attribute(Attributes.ATTACK_KNOCKBACK).setBaseValue(8.0);
@@ -48,7 +52,7 @@ public abstract class SlimeMixin {
 
     @Inject(method = "dealDamage", at = @At("TAIL"))
     private void moreKnockback(LivingEntity target, CallbackInfo info) {
-        Slime self = self();
+        AbstractCubeMob self = self();
 
         double knockback = self.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
 
@@ -56,7 +60,10 @@ public abstract class SlimeMixin {
             double dx = self.getX() - target.getX();
             double dz = self.getZ() - target.getZ();
 
-            target.knockback(knockback, dx, dz);
+            DamageSource source = self.damageSources().mobAttack(self);
+            float damage = (float) self.getAttributeValue(Attributes.ATTACK_DAMAGE);
+
+            target.knockback(knockback, dx, dz, source, damage);
             target.setDeltaMovement(target.getDeltaMovement().add(0.0, 0.5, 0.0));
         }
     }

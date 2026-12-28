@@ -10,7 +10,7 @@ import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.entries.LootItem
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 
 class RuinedPortalLootEvent : ModEvent {
     override fun register() {
@@ -25,7 +25,7 @@ class RuinedPortalLootEvent : ModEvent {
             LootItem.lootTableItem(Items.QUARTZ)
                 .setWeight(40)
                 .apply(SetItemCountFunction.setCount(
-                    UniformGenerator.between(4.0f, 9.0f)
+                    ContextIntProviders.between(4, 9)
                 ))
         )
 
