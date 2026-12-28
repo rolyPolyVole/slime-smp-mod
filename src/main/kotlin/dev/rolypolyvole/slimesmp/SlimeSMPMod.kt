@@ -1,7 +1,6 @@
 package dev.rolypolyvole.slimesmp
 
 import dev.rolypolyvole.slimesmp.commands.FlexCommand
-import dev.rolypolyvole.slimesmp.commands.LavaRisingCommand
 import dev.rolypolyvole.slimesmp.events.RuinedPortalLootEvent
 import net.fabricmc.api.DedicatedServerModInitializer
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
@@ -19,7 +18,6 @@ class SlimeSMPMod : DedicatedServerModInitializer {
 
         RuinedPortalLootEvent().register()
 
-        LavaRisingCommand().register()
         FlexCommand().register()
     }
 
