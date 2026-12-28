@@ -14,7 +14,7 @@ public abstract class SnowGolemMixin {
             method = "registerGoals",
             at = @At(value = "NEW", target = "net/minecraft/world/entity/ai/goal/RangedAttackGoal")
     )
-    private RangedAttackGoal fasterAttackGoal(RangedAttackMob mob, double speed, int interval, float range) {
-        return new RangedAttackGoal(mob, speed, 2, (int) (range * 1.5));
+    private RangedAttackGoal fasterAttackGoal(RangedAttackMob mob, double speedModifier, int attackInterval, float attackRadius) {
+        return new RangedAttackGoal(mob, speedModifier, 2, (int) (attackRadius * 1.5));
     }
 }

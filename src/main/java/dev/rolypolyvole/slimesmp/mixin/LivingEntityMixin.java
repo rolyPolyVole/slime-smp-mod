@@ -2,9 +2,7 @@ package dev.rolypolyvole.slimesmp.mixin;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -18,18 +16,18 @@ public abstract class LivingEntityMixin {
             argsOnly = true,
             ordinal = 0
     )
-    private MobEffectInstance hideInvisibilityParticles(MobEffectInstance instance) {
-        if (instance.getEffect().equals(MobEffects.INVISIBILITY) && instance.isVisible()) {
+    private MobEffectInstance hideInvisibilityParticles(MobEffectInstance newEffect) {
+        if (newEffect.getEffect().equals(MobEffects.INVISIBILITY) && newEffect.isVisible()) {
             return new MobEffectInstance(
-                    instance.getEffect(),
-                    instance.getDuration(),
-                    instance.getAmplifier(),
-                    instance.isAmbient(),
+                    newEffect.getEffect(),
+                    newEffect.getDuration(),
+                    newEffect.getAmplifier(),
+                    newEffect.isAmbient(),
                     false,
-                    instance.showIcon()
+                    newEffect.showIcon()
             );
         }
 
-        return instance;
+        return newEffect;
     }
 }

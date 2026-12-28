@@ -42,7 +42,7 @@ public abstract class RabbitMixin extends Animal {
     }
 
     @Inject(method = "finalizeSpawn", at = @At("RETURN"))
-    private void addCustomAttributes(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficultyInstance, EntitySpawnReason entitySpawnReason, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+    private void addCustomAttributes(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         Rabbit self = self();
         double random = Math.random();
 
