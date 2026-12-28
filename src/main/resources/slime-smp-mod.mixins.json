@@ -13,6 +13,8 @@
         "MobMixin",
         "NetherrackBlockMixin",
         "PlayerListMixin",
+        "PlayerMixin",
+        "ProjectileWeaponItemMixin",
         "RabbitMixin",
         "ServerPlayerMixin",
         "SnowGolemMixin",
