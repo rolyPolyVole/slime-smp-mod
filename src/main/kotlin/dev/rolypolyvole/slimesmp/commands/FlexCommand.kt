@@ -35,13 +35,12 @@ class FlexCommand {
         val source = context.source
         val player = source.playerOrException
         val item = player.mainHandItem
-        val now = System.currentTimeMillis()
+        val now = source.level.gameTime
 
-        val lastUsed = cooldowns[player.uuid] ?: 0
-        val remaining = 30000 - (now - lastUsed)
+        val remaining = (cooldowns[player.uuid] ?: now) - now
 
         if (remaining > 0) {
-            val seconds = (remaining / 1000) + 1
+            val seconds = (remaining + 19) / 20
             player.sendSystemMessage(mm("<red>You can flex again in ${seconds}s!</red>"))
             return 0
         }
@@ -51,7 +50,7 @@ class FlexCommand {
             return 0
         }
 
-        cooldowns[player.uuid] = now
+        cooldowns[player.uuid] = now + 600
 
         val playerName = Component.literal(player.gameProfile.name)
             .withStyle(Style.EMPTY.withColor(0x55FF55).withHoverEvent(
