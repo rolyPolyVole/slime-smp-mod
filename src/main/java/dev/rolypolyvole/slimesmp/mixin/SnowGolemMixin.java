@@ -15,6 +15,7 @@ import net.minecraft.world.entity.projectile.throwableitemprojectile.IceBall;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -77,5 +78,14 @@ public abstract class SnowGolemMixin extends AbstractGolem {
                 .add(Attributes.MAX_HEALTH, 20.0)
                 .add(Attributes.FOLLOW_RANGE, 32.0)
         );
+    }
+
+    @Inject(method = "aiStep", at = @At("HEAD"))
+    private void healFromSnow(CallbackInfo info) {
+        if (level().isClientSide() || tickCount % 40 != 0) return;
+
+        if (level().precipitationAt(blockPosition()) == Biome.Precipitation.SNOW) {
+            heal(1.0F);
+        }
     }
 }
