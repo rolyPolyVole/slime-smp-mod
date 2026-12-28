@@ -17,7 +17,7 @@ public abstract class HappyGhastMixin {
     @Unique
     private static final double BASE_FLYING_SPEED = 0.05;
     @Unique
-    private static final double BOOSTED_FLYING_SPEED = 0.09;
+    private static final double BOOSTED_FLYING_SPEED = 0.11;
 
     @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
     private static void modifyAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> info) {
