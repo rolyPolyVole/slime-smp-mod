@@ -36,4 +36,13 @@ public abstract class NetherrackBlockMixin extends Block {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         NetherrackErosion.tick(level, pos);
     }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+
+        if (level.dimension() == Level.OVERWORLD) {
+            NetherrackErosion.resetStage(level, pos);
+        }
+    }
 }

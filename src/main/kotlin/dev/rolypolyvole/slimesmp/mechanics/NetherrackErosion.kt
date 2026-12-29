@@ -48,15 +48,18 @@ object NetherrackErosion {
         }
 
         stages[pos.immutable()] = stage
-        level.destroyBlockProgress(pos.hashCode(), pos, stage - 1)
+        level.destroyBlockProgress(crackId(pos), pos, stage - 1)
         schedule(level, pos, stageTicks(pos))
     }
 
-    private fun resetStage(level: ServerLevel, pos: BlockPos) {
+    @JvmStatic
+    fun resetStage(level: ServerLevel, pos: BlockPos) {
         if (stages.remove(pos) != null) {
-            level.destroyBlockProgress(pos.hashCode(), pos, -1)
+            level.destroyBlockProgress(crackId(pos), pos, -1)
         }
     }
+
+    private fun crackId(pos: BlockPos): Int = HashCommon.mix(pos.asLong()).toInt() or Int.MIN_VALUE
 
     private fun schedule(level: ServerLevel, pos: BlockPos, delay: Int) {
         level.scheduleTick(pos, Blocks.NETHERRACK, delay)
