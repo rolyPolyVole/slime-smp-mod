@@ -4,6 +4,7 @@
 
 - `/flex`
 - `/afk`
+- `/msg` and `/reply`
 
 ## Features
 - Cancerous netherrack spam will slowly erode in the overworld
@@ -18,6 +19,7 @@
 - Leaf litter and similar plants don't drop unless explicitly sheared
 - 5% of big Slimes are fucking huge
 - 1% chance of a rabbit to be a killer bunny
+- Added luck potions (emerald + awkward potion)
 - Added quartz to ruined portal chests
 - Sculk catalysts don't drop anymore, leaving Wardens as the only remaining source
 - Many more random bs features
