@@ -2,6 +2,8 @@ package dev.rolypolyvole.slimesmp
 
 import dev.rolypolyvole.slimesmp.commands.AfkCommand
 import dev.rolypolyvole.slimesmp.commands.FlexCommand
+import dev.rolypolyvole.slimesmp.commands.MessageCommand
+import dev.rolypolyvole.slimesmp.commands.ReplyCommand
 import dev.rolypolyvole.slimesmp.events.AfkEvent
 import dev.rolypolyvole.slimesmp.events.RuinedPortalLootEvent
 import net.fabricmc.api.DedicatedServerModInitializer
@@ -22,6 +24,8 @@ class SlimeSMPMod : DedicatedServerModInitializer {
 
         AfkCommand().register()
         FlexCommand().register()
+        MessageCommand().register()
+        ReplyCommand().register()
     }
 
     companion object {
