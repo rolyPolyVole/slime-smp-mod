@@ -5,6 +5,7 @@ import dev.rolypolyvole.slimesmp.commands.FlexCommand
 import dev.rolypolyvole.slimesmp.commands.MessageCommand
 import dev.rolypolyvole.slimesmp.commands.ReplyCommand
 import dev.rolypolyvole.slimesmp.events.AfkEvent
+import dev.rolypolyvole.slimesmp.events.PrivateChatEvent
 import dev.rolypolyvole.slimesmp.events.RuinedPortalLootEvent
 import net.fabricmc.api.DedicatedServerModInitializer
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
@@ -20,6 +21,7 @@ class SlimeSMPMod : DedicatedServerModInitializer {
         ServerLifecycleEvents.SERVER_STOPPED.register { adventure = null }
 
         AfkEvent().register()
+        PrivateChatEvent().register()
         RuinedPortalLootEvent().register()
 
         AfkCommand().register()
