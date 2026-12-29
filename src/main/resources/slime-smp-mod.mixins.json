@@ -13,6 +13,7 @@
         "invisibility.LivingEntityMixin",
         "leash.GhastLeashMixin",
         "leash.LeashableMixin",
+        "mob.DolphinMixin",
         "mob.HappyGhastMixin",
         "mob.RabbitMixin",
         "mob.ZombieVillagerMixin",
