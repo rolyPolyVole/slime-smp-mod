@@ -5,6 +5,7 @@
     "compatibilityLevel": "JAVA_25",
     "mixins": [
         "AbstractCubeMobMixin",
+        "AnvilMenuMixin",
         "EnchantmentHelperMixin",
         "GhastLeashMixin",
         "HappyGhastMixin",
@@ -16,6 +17,7 @@
         "PlayerMixin",
         "ProjectileWeaponItemMixin",
         "RabbitMixin",
+        "ServerGamePacketListenerImplMixin",
         "ServerPlayerMixin",
         "SnowGolemMixin",
         "ThrowableBallProjectileMixin",
