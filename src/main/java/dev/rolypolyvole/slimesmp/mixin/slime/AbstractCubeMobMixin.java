@@ -49,7 +49,10 @@ public abstract class AbstractCubeMobMixin {
     }
 
 
-    @Inject(method = "dealDamage", at = @At("TAIL"))
+    @Inject(
+            method = "dealDamage",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/cubemob/AbstractCubeMob;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V")
+    )
     private void moreKnockback(LivingEntity target, CallbackInfo info) {
         AbstractCubeMob self = self();
 
