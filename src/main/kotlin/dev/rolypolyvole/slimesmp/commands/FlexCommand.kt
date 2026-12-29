@@ -20,7 +20,7 @@ class FlexCommand {
     private val cooldowns = mutableMapOf<UUID, Long>()
 
     fun register() {
-        CommandRegistrationCallback.EVENT.register { dispatcher, registryAccess, environment ->
+        CommandRegistrationCallback.EVENT.register { dispatcher, _, environment ->
             if (!environment.includeDedicated) return@register
 
             val command = Commands

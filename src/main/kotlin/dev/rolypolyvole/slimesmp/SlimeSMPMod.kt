@@ -26,8 +26,6 @@ class SlimeSMPMod : DedicatedServerModInitializer {
     }
 
     companion object {
-        const val MOD_ID = "slime-smp-mod"
-
         var adventure: MinecraftServerAudiences? = null
             private set
 
