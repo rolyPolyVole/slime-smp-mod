@@ -14,6 +14,7 @@
 - Pearls remain in the world when you log off, allowing for chunk loaders
 - Invisibility now plays no particles
 - Leashes break at 20 blocks (up from 12)
+- Dolphins are now a bit more intelligent and won't kill themselves if players are too far away
 - Leaf litter and similar plants don't drop unless explicitly sheared
 - 5% of big Slimes are fucking huge
 - 1% chance of a rabbit to be a killer bunny
