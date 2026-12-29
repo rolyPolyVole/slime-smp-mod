@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.enderpearl;
 
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.entity.Entity;

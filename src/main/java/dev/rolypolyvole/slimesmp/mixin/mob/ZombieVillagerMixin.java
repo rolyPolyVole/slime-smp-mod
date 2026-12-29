@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.mob;
 
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;

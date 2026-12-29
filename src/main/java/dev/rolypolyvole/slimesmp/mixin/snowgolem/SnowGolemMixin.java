@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.snowgolem;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;

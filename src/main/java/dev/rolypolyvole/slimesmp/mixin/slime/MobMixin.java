@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.slime;
 
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;

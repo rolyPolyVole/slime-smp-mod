@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.quiver;
 
 import dev.rolypolyvole.slimesmp.mechanics.Quiver;
 import net.minecraft.world.entity.player.Player;

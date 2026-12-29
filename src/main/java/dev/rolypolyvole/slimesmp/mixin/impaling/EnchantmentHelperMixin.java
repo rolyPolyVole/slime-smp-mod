@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.impaling;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;

@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.anvil;
 
 import net.minecraft.network.protocol.game.ServerboundRenameItemPacket;
 import net.minecraft.server.MinecraftServer;

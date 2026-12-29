@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.slime;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.damagesource.DamageSource;

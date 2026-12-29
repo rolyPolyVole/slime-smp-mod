@@ -1,4 +1,4 @@
-package dev.rolypolyvole.slimesmp.mixin;
+package dev.rolypolyvole.slimesmp.mixin.netherrack;
 
 import dev.rolypolyvole.slimesmp.mechanics.NetherrackErosion;
 import net.minecraft.core.BlockPos;
