@@ -1,5 +1,8 @@
 package dev.rolypolyvole.slimesmp.mixin.snowgolem;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
@@ -16,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -88,5 +92,19 @@ public abstract class SnowGolemMixin extends AbstractGolem {
         if (level().precipitationAt(blockPosition()) == Biome.Precipitation.SNOW) {
             heal(1.0F);
         }
+    }
+
+    @WrapOperation(
+            method = "aiStep",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z")
+    )
+    private boolean scheduleSnowMelting(Level level, BlockPos pos, BlockState snow, Operation<Boolean> original) {
+        boolean isPlaced = original.call(level, pos, snow);
+
+        if (isPlaced) {
+            level.scheduleTick(pos, snow.getBlock(), getRandom().nextIntBetweenInclusive(20 * 20, 40 * 20));
+        }
+
+        return isPlaced;
     }
 }

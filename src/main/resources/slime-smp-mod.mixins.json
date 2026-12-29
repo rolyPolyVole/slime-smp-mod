@@ -27,6 +27,7 @@
         "slime.MobMixin",
         "snowgolem.LivingEntityMixin",
         "snowgolem.SnowGolemMixin",
+        "snowgolem.SnowLayerBlockMixin",
         "snowgolem.ThrowableBallProjectileMixin"
     ],
     "injectors": {
