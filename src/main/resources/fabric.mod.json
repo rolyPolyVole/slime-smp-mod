@@ -7,7 +7,6 @@
     "authors": [],
     "contact": {},
     "license": "All-Rights-Reserved",
-    "icon": "assets/slime-smp-mod/icon.png",
     "environment": "server",
     "entrypoints": {
         "server": [
