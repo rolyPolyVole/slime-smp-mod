@@ -1,7 +1,9 @@
 package dev.rolypolyvole.slimesmp.mixin;
 
+import dev.rolypolyvole.slimesmp.mechanics.Afk;
 import dev.rolypolyvole.slimesmp.mechanics.Quiver;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -41,6 +43,15 @@ public abstract class ServerPlayerMixin {
     )
     private void resendQuiverArrow(TeleportTransition transition, CallbackInfoReturnable<ServerPlayer> info) {
         sentQuiverArrow = ItemStack.EMPTY;
+    }
+
+    @Inject(method = "getTabListDisplayName", at = @At("RETURN"), cancellable = true)
+    private void showAfkInTabList(CallbackInfoReturnable<Component> info) {
+        Component name = Afk.tabListName((ServerPlayer) ((Object) this));
+
+        if (name != null) {
+            info.setReturnValue(name);
+        }
     }
 
     @Redirect(
