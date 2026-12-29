@@ -41,13 +41,10 @@ public abstract class AbstractCubeMobMixin {
             attribute(Attributes.JUMP_STRENGTH).setBaseValue(0.6);
             attribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
             attribute(Attributes.FOLLOW_RANGE).setBaseValue(64.0);
-            attribute(Attributes.MAX_HEALTH).setBaseValue(60.0);
 
             self.setSize(8, true);
-            self.setHealth(self.getMaxHealth());
         }
     }
-
 
     @Inject(
             method = "dealDamage",

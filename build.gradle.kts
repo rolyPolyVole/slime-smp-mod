@@ -35,7 +35,7 @@ loom {
 
     runs {
         named("client") {
-            programArgs(listOf("--username", "rolyPolyVole"))
+            programArguments.addAll("--username", "rolyPolyVole")
         }
     }
 }

@@ -14,7 +14,7 @@ public abstract class LivingEntityMixin {
             method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z",
             at = @At("HEAD"),
             argsOnly = true,
-            ordinal = 0
+            name = "newEffect"
     )
     private MobEffectInstance hideInvisibilityParticles(MobEffectInstance newEffect) {
         if (newEffect.getEffect().equals(MobEffects.INVISIBILITY) && newEffect.isVisible()) {

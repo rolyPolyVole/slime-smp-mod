@@ -10,7 +10,6 @@ import net.kyori.adventure.platform.modcommon.MinecraftServerAudiences
 import net.kyori.adventure.text.minimessage.MiniMessage
 import net.minecraft.network.chat.Component
 
-
 class SlimeSMPMod : DedicatedServerModInitializer {
     override fun onInitializeServer() {
         println("Slime SMP Mod initialized!")
