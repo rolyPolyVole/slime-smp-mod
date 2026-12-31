@@ -19,7 +19,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -91,6 +94,20 @@ public abstract class SnowGolemMixin extends AbstractGolem {
 
         if (level().precipitationAt(blockPosition()) == Biome.Precipitation.SNOW) {
             heal(1.0F);
+        }
+    }
+
+    @Inject(method = "aiStep", at = @At("HEAD"))
+    private void freezeWaterBelow(CallbackInfo info) {
+        if (!(level() instanceof ServerLevel level) || !level.getGameRules().get(GameRules.MOB_GRIEFING)) return;
+        if (!level.getFluidState(blockPosition()).isEmpty()) return;
+
+        BlockPos below = blockPosition().below();
+        BlockState ice = Blocks.FROSTED_ICE.defaultBlockState();
+        boolean isWaterSource = level.getBlockState(below).is(Blocks.WATER) && level.getFluidState(below).isSource();
+
+        if (isWaterSource && level.isUnobstructed(ice, below, CollisionContext.empty())) {
+            level.setBlockAndUpdate(below, ice);
         }
     }
 
