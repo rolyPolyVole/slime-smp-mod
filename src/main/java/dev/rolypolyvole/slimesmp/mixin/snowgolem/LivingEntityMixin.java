@@ -2,16 +2,22 @@ package dev.rolypolyvole.slimesmp.mixin.snowgolem;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
+
+    @Unique
+    private static final double GOLEM_SNOWBALL_KNOCKBACK = 0.3;
 
     @Unique
     private static final int SNOWBALL_IMMUNITY_TICKS = 4;
@@ -59,5 +65,15 @@ public abstract class LivingEntityMixin {
         }
 
         return isHurt;
+    }
+
+    @WrapOperation(
+            method = "dealDefaultKnockback",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDDLnet/minecraft/world/damagesource/DamageSource;F)V")
+    )
+    private void reduceGolemSnowballKnockback(LivingEntity entity, double power, double xd, double zd, DamageSource source, float damage, Operation<Void> original) {
+        boolean isGolemSnowball = source.getDirectEntity() instanceof Snowball && source.getEntity() instanceof SnowGolem;
+
+        original.call(entity, isGolemSnowball ? GOLEM_SNOWBALL_KNOCKBACK : power, xd, zd, source, damage);
     }
 }
