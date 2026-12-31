@@ -13,6 +13,15 @@ import org.spongepowered.asm.mixin.Unique;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
 
+    @Unique
+    private static final int SNOWBALL_IMMUNITY_TICKS = 4;
+
+    @Unique
+    private static final int SNOWBALL_IMPACT_INTERVAL = 8;
+
+    @Unique
+    private static final int INVINCIBLE_COOLDOWN = 20;
+
     @Shadow
     public int damageCooldownTime;
 
@@ -22,21 +31,32 @@ public abstract class LivingEntityMixin {
     @Unique
     private long snowballImmuneUntil;
 
+    @Unique
+    private long nextSnowballImpact;
+
     @WrapMethod(method = "hurtServer")
     private boolean shortenSnowballCooldown(ServerLevel level, DamageSource source, float damage, Operation<Boolean> original) {
         if (damage <= 0.0F || !(source.getDirectEntity() instanceof Snowball)) return original.call(level, source, damage);
-        if (level.getGameTime() < snowballImmuneUntil) return false;
+
+        long gameTime = level.getGameTime();
+        if (gameTime < snowballImmuneUntil) return false;
 
         int previousCooldown = damageCooldownTime;
         float previousDamage = lastHurt;
 
-        damageCooldownTime = 0;
+        boolean isImpact = gameTime >= nextSnowballImpact;
+        damageCooldownTime = isImpact ? 0 : INVINCIBLE_COOLDOWN;
+        lastHurt = 0.0F;
+
         boolean isHurt = original.call(level, source, damage);
 
         damageCooldownTime = previousCooldown;
         lastHurt = previousDamage;
 
-        if (isHurt) snowballImmuneUntil = level.getGameTime() + 4;
+        if (isHurt) {
+            snowballImmuneUntil = gameTime + SNOWBALL_IMMUNITY_TICKS;
+            if (isImpact) nextSnowballImpact = gameTime + SNOWBALL_IMPACT_INTERVAL;
+        }
 
         return isHurt;
     }
