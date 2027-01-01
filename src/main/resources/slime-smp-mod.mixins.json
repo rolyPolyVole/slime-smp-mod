@@ -20,6 +20,7 @@
         "mob.RabbitMixin",
         "mob.ZombieVillagerMixin",
         "netherrack.NetherrackBlockMixin",
+        "power.AbstractArrowMixin",
         "quiver.PlayerMixin",
         "quiver.ProjectileWeaponItemMixin",
         "quiver.ServerPlayerMixin",
