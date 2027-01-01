@@ -24,6 +24,7 @@
         "quiver.ProjectileWeaponItemMixin",
         "quiver.ServerPlayerMixin",
         "slime.AbstractCubeMobMixin",
+        "slime.ItemStackMixin",
         "slime.MobMixin",
         "snowgolem.LivingEntityMixin",
         "snowgolem.SnowGolemMixin",
